@@ -3,7 +3,7 @@ WORKDIR /usr/src/publisher
 COPY . .
 RUN go build -v -o bin/publisher go.roman.zone/publisher/cmd/publisher
 
-FROM docker.io/alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
+FROM docker.io/alpine:latest@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runtime
 #RUN apt-get update && apt-get install -y openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /usr/src/publisher/bin/publisher /usr/local/bin/publisher
 WORKDIR /content
