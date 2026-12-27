@@ -24,6 +24,11 @@ directory. Reference assets from the content with absolute paths that include
 the story name, for example `/example-story/image.jpg`. Directories without a
 `metadata.json` (for example, one used to group archived stories) are ignored.
 
+To write a story directly in HTML, use `index.html` in place of `index.md`.
+Its contents are inserted into the story template as a trusted HTML fragment,
+without Markdown processing or sanitization. If both files exist, `index.md`
+takes precedence. Neither source file is copied into the story's assets.
+
 ### Story status
 
 Each story can declare a `status` in its metadata:

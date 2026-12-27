@@ -19,6 +19,9 @@ import (
 // inside its bundle directory.
 const ContentFileName = "index.md"
 
+// HTMLContentFileName holds a story's HTML fragment when index.md is absent.
+const HTMLContentFileName = "index.html"
+
 // MetadataFileName is the name of the JSON file holding a story's metadata
 // inside its bundle directory.
 const MetadataFileName = "metadata.json"
@@ -113,13 +116,27 @@ func (r *Configuration) read(storyDir string) (s Story, err error) {
 		return s, err
 	}
 
-	content, err := os.ReadFile(path.Join(storyDir, ContentFileName))
+	s.Content, err = readContent(storyDir)
 	if err != nil {
 		return s, fmt.Errorf("failed to read content file: %w", err)
 	}
-	s.Content = parseContent(string(content))
 
 	return s, nil
+}
+
+func readContent(storyDir string) (template.HTML, error) {
+	content, err := os.ReadFile(path.Join(storyDir, ContentFileName))
+	if err == nil {
+		return parseContent(string(content)), nil
+	}
+	if !os.IsNotExist(err) {
+		return "", err
+	}
+	content, err = os.ReadFile(path.Join(storyDir, HTMLContentFileName))
+	if os.IsNotExist(err) {
+		return "", fmt.Errorf("expected %s or %s in %s: %w", ContentFileName, HTMLContentFileName, storyDir, err)
+	}
+	return template.HTML(content), err
 }
 
 // parseMetadata parses the metadata block of the file.

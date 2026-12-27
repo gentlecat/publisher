@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"path"
+	"path/filepath"
 
 	"github.com/otiai10/copy"
 	"go.roman.zone/publisher/reader"
@@ -47,7 +48,8 @@ func copyAssets(s reader.Story, assetDir string) {
 	}
 	err := copy.Copy(s.SourceDir, assetDir, copy.Options{
 		Skip: func(_ os.FileInfo, src, _ string) (bool, error) {
-			return isBundleFile(path.Base(src)), nil
+			atRoot := filepath.Dir(src) == filepath.Clean(s.SourceDir)
+			return isBundleFile(filepath.Base(src), atRoot), nil
 		},
 	})
 	if err != nil {
@@ -63,13 +65,15 @@ func hasAssets(sourceDir string) bool {
 		log.Fatalf("Failed to read bundle directory %s: %v", sourceDir, err)
 	}
 	for _, e := range entries {
-		if !isBundleFile(e.Name()) {
+		if !isBundleFile(e.Name(), true) {
 			return true
 		}
 	}
 	return false
 }
 
-func isBundleFile(name string) bool {
-	return name == reader.ContentFileName || name == reader.MetadataFileName
+func isBundleFile(name string, atRoot bool) bool {
+	// A nested index.html can be a standalone example linked by the story.
+	return name == reader.ContentFileName || name == reader.MetadataFileName ||
+		(atRoot && name == reader.HTMLContentFileName)
 }
