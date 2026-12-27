@@ -42,6 +42,17 @@ Each story can declare a `status` in its metadata:
 
 The legacy `"draft": true` flag is still honoured (equivalent to `"status": "draft"`), but new content should use `status`.
 
+### Category pages
+
+Set `"category": "Travel Notes"` in a story's `metadata.json` to include it in
+`categories/travel-notes.html`. Category pages reuse `index.html` with the
+category name in `.Title` and the matching stories in `.Stories`, newest first.
+They follow the same draft and unlisted rules as the home page.
+
+Inside `{{range .Stories}}`, use `{{if .CategoryPath}}<a href="/{{.CategoryPath}}">{{.Story.Category}}</a>{{end}}`
+to link to the category. The path is empty for uncategorized stories. Distinct
+names that produce the same path receive numeric suffixes in alphabetical order.
+
 ### Docker image build
 
 Install Docker or compatible container runtime, then run:

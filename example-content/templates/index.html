@@ -1,10 +1,13 @@
 {{define "content"}}
+{{if .Title}}<h1>{{.Title}}</h1>{{end}}
 <ul id="articles-list">
     {{range .Stories}}
     <li>
         <a class="title" href="/{{.Path}}">{{.Story.Title}}</a>
         <time class="date" datetime="{{.Story.PublicationDate.Format "2006-01-02"}}">{{.Story.PublicationDate.Format "Jan 02, 2006"}}</time>
-        {{if .Story.Category}}<div class="category">{{.Story.Category}}</div>{{end}}
+        {{if and .CategoryPath (not $.Title)}}
+        <div class="category"><a href="/{{.CategoryPath}}">{{.Story.Category}}</a></div>
+        {{end}}
     </li>
     {{end}}
 </ul>
