@@ -114,10 +114,18 @@ func (r *Configuration) read(storyDir string) (s Story, err error) {
 	}
 
 	content, err := os.ReadFile(path.Join(storyDir, ContentFileName))
-	if err != nil {
-		return s, fmt.Errorf("failed to read content file: %w", err)
+	if errors.Is(err, os.ErrNotExist) {
+		content, err = os.ReadFile(path.Join(storyDir, "index.html"))
+		if err != nil {
+			return s, fmt.Errorf("failed to read content file: %w", err)
+		}
+		s.Content = template.HTML(content)
+	} else {
+		if err != nil {
+			return s, fmt.Errorf("failed to read content file: %w", err)
+		}
+		s.Content = parseContent(string(content))
 	}
-	s.Content = parseContent(string(content))
 
 	return s, nil
 }
