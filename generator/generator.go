@@ -71,7 +71,7 @@ func generateAll(stories *[]reader.Story, c *WebsiteGeneratorConfig) {
 	// are kept out of the listings, the feed, and the sitemap.
 	listed := listedStories(stories)
 
-	index.GenerateIndexPage(&listed, c.IndexTemplate, c.OutputDir)
+	index.GenerateListings(stories, c.IndexTemplate, c.OutputDir)
 	details.GenerateDetailsPages(stories, c.DetailsTemplate, c.OutputDir)
 	rss.GenerateRSS(c.RSSFeedConfiguration, &listed, c.OutputDir)
 	sitemap.GenerateSitemap(c.RSSFeedConfiguration, &listed, c.OutputDir)

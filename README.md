@@ -42,6 +42,18 @@ Each story can declare a `status` in its metadata:
 
 The legacy `"draft": true` flag is still honoured (equivalent to `"status": "draft"`), but new content should use `status`.
 
+### Category pages
+
+Set `"category": "Some category"` in a story's metadata to include it in a
+category page. Category listings use the index template and keep the same
+publication-date order. Drafts appear in category pages in draft builds, and
+unlisted stories are reachable through their direct links.
+
+In index templates each categorized story exposes `.CategoryPath` for linking
+to its page. Category pages set `.Title` to the category name. Generate into a
+clean output directory when publishing a new build with removed stories or
+categories.
+
 ### Docker image build
 
 Install Docker or compatible container runtime, then run:
